@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" href="/favicon.png?v=3" />
   <link rel="manifest" href="/manifest.json?v=3" />
   <meta name="theme-color" content="#09090b" />
+<style id="ltg-shield-css">body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;}input,textarea,select{-webkit-user-select:text;user-select:text;}img{-webkit-user-drag:none;}</style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-950">
 
@@ -62,7 +63,7 @@
         Mapa do Site <span class="text-amber-400">Legião Técnica</span>
       </h1>
       <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-        Explore em uma única tela toda a arquitetura de serviços, simuladores, calculadoras, cursos e canais de atendimento sem precisar ir e voltar pelos menus.
+        Explore em uma única tela toda a arquitetura de soluções digitais, criação de sites, GMN, cartões NFC, cibersegurança e mini aplicativos sem precisar ir e voltar pelos menus.
       </p>
     </div>
 
@@ -70,7 +71,7 @@
     <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-900/80 border border-slate-800 p-3.5 rounded-2xl">
       <div class="relative w-full sm:max-w-sm">
         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-        <input type="text" id="buscaMapa" oninput="filtrarMapa()" placeholder="Filtrar no mapa (ex: NBR 5410, Inversor, SSD, VoIP)..."
+        <input type="text" id="buscaMapa" oninput="filtrarMapa()" placeholder="Filtrar no mapa (ex: Sites, GMN, Cartão NFC, Golpes, Mini Apps)..."
           class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition">
       </div>
       <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
@@ -109,91 +110,8 @@
   <script>
     const estruturaSite = [
       {
-        id: "eletrica",
-        titulo: "1. Elétrica & Infraestrutura",
-        subtitulo: "Serviços normativos ABNT NBR 5410, NR-10, padrões CPFL e calculadoras",
-        cor: "amber",
-        icone: "fa-bolt",
-        urlPrincipal: "https://eletrica.legiaotecnica.com.br",
-        grupos: [
-          {
-            nome: "Especialidades & Orçamentos Diretos",
-            links: [
-              { texto: "Elétrica Comercial & Industrial (Carga de Máquinas, AVCB, Eletrocalhas, Balanceamento)", url: "https://eletrica.legiaotecnica.com.br/#comercial" },
-              { texto: "Elétrica Residencial (Reformas Completas, Chuveiros e Circuitos Dedicados)", url: "https://eletrica.legiaotecnica.com.br/#residencial" },
-              { texto: "Manutenção Geral (Termografia de Pontos Quentes, Fuga de Corrente e Curto)", url: "https://eletrica.legiaotecnica.com.br/#manutencao" },
-              { texto: "Quadros QDC & Padrão de Entrada Homologado (CPFL / Concessionárias)", url: "https://eletrica.legiaotecnica.com.br/#quadros" }
-            ]
-          },
-          {
-            nome: "Calculadoras de Engenharia Elétrica",
-            links: [
-              { texto: "Dimensionamento NBR 5410 (Bitola de Cabos, Disjuntores e Queda de Tensão)", url: "https://nbr5410.legiaotecnica.com.br" },
-              { texto: "Autonomia de Nobreaks & Banco de Baterias (VRLA / Estacionárias)", url: "https://nobreaks.legiaotecnica.com.br" },
-              { texto: "Curto-Circuito MT / AT (Falta Simétrica e Disjuntores SEP)", url: "https://curtocircuito.legiaotecnica.com.br" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "eletronica",
-        titulo: "2. Eletrônica & Automação",
-        subtitulo: "Bancada especializada em reparo de placas, inversores, nobreaks e portões",
-        cor: "violet",
-        icone: "fa-microchip",
-        urlPrincipal: "https://eletronica.legiaotecnica.com.br",
-        grupos: [
-          {
-            nome: "Especialidades de Bancada & Campo",
-            links: [
-              { texto: "Eletrônica Geral (No-breaks, TVs, Monitores, Projetores, Áudio e Desoxidação)", url: "https://eletronica.legiaotecnica.com.br/#geral" },
-              { texto: "Inversores de Frequência, Soft-Starters, IHMs, CLPs e Fontes Industriais", url: "https://eletronica.legiaotecnica.com.br/#inversores" },
-              { texto: "Placas & Fontes (Retrabalho SMD/BGA, Placas Inverter Ar/Linha Branca, Carga Ativa)", url: "https://eletronica.legiaotecnica.com.br/#placas" },
-              { texto: "Portões Eletrônicos, Controles RF, Interfonia, Vídeo Porteiros e Travas", url: "https://eletronica.legiaotecnica.com.br/#portoes" }
-            ]
-          },
-          {
-            nome: "Utilidades Técnicas da Bancada",
-            links: [
-              { texto: "Simulador de Pré-Orçamento Online (Nobreaks, Inversores, Placas e PCs)", url: "https://orcamento.legiaotecnica.com.br" },
-              { texto: "Leitor de Código de Cores de Resistores (4 e 5 Faixas)", url: "https://resistores.legiaotecnica.com.br" },
-              { texto: "Calculadora de Lei de Ohm & Potência Elétrica", url: "https://ohm.legiaotecnica.com.br" },
-              { texto: "Associação de Capacitores Série & Paralelo (pF, nF, µF, mF)", url: "https://capacitores.legiaotecnica.com.br" },
-              { texto: "Calculadora de Reatância Indutiva (XL), Capacitiva (XC) & Ressonância LC", url: "https://reatancia.legiaotecnica.com.br" }
-            ]
-          }
-        ]
-      },
-      {
-        id: "informatica",
-        titulo: "3. Informática & Infraestrutura de TI",
-        subtitulo: "Suporte corporativo, infraestrutura de rede, servidores e diagnóstico",
-        cor: "cyan",
-        icone: "fa-laptop-code",
-        urlPrincipal: "https://informatica.legiaotecnica.com.br",
-        grupos: [
-          {
-            nome: "Serviços de TI & Infraestrutura",
-            links: [
-              { texto: "Tabela de Preços & Serviços TI, Linux e PABX VoIP (Atendimento Remoto Brasil & Presencial 50 km)", url: "https://www.legiaotecnica.com.br/servicos.html" },
-              { texto: "PC's e Notebooks (Upgrade SSD/RAM, Formatação Windows/Linux, Limpeza e Placas)", url: "https://informatica.legiaotecnica.com.br/#pcs" },
-              { texto: "Redes e Wi-Fi (Rede Mesh, Cabeamento Cat6, Racks, VLANs e Firewalls)", url: "https://informatica.legiaotecnica.com.br/#redes" },
-              { texto: "Servidores & Backup (Linux/Windows Server, Virtualização, Backup 3-2-1 e Active Directory)", url: "https://informatica.legiaotecnica.com.br/#servidores" },
-              { texto: "Suporte Corporativo (Atendimento Remoto/Presencial, Contratos Mensais e Auditoria)", url: "https://informatica.legiaotecnica.com.br/#suporte" }
-            ]
-          },
-          {
-            nome: "Ferramentas de Telecom & Redes",
-            links: [
-              { texto: "Calculadora de Sub-rede IPv4 & Máscara CIDR", url: "https://ipv4.legiaotecnica.com.br" },
-              { texto: "Calculadora de Largura de Banda VoIP (Codecs e Ramais Simultâneos)", url: "https://voip.legiaotecnica.com.br" }
-            ]
-          }
-        ]
-      },
-      {
         id: "seguranca",
-        titulo: "4. Cibersegurança & Prevenção a Fraudes",
+        titulo: "1. Cibersegurança & Prevenção a Fraudes",
         subtitulo: "Enciclopédia educativa com podcasts sobre golpes digitais e proteção de dados",
         cor: "rose",
         icone: "fa-shield-halved",
@@ -210,7 +128,7 @@
       },
       {
         id: "sites",
-        titulo: "5. Criação de Sites & Presença Digital",
+        titulo: "2. Criação de Sites & Presença Digital",
         subtitulo: "Vários modelos prontos por segmento, formulários de pedido e cartões digitais NFC",
         cor: "emerald",
         icone: "fa-globe",
@@ -230,24 +148,8 @@
         ]
       },
       {
-        id: "cursos",
-        titulo: "6. Cursos EAD & Capacitação Profissional",
-        subtitulo: "Plataforma parceira licenciada de ensino a distância com certificação",
-        cor: "blue",
-        icone: "fa-graduation-cap",
-        urlPrincipal: "https://www.legiaotecnica.com.br/cursos.html/",
-        grupos: [
-          {
-            nome: "Portal Educacional",
-            links: [
-              { texto: "Acessar Catálogo de Cursos EAD (Plataforma Oficial Licenciada)", url: "https://www.legiaotecnica.com.br/cursos.html/" }
-            ]
-          }
-        ]
-      },
-      {
         id: "miniapps",
-        titulo: "7. Mini Aplicativos & Utilitários",
+        titulo: "3. Mini Aplicativos & Utilitários",
         subtitulo: "Calculadoras, simuladores e ferramentas de gestão",
         cor: "amber",
         icone: "fa-shapes",
@@ -268,7 +170,7 @@
       },
       {
         id: "dicas",
-        titulo: "8. Sites & Dicas Úteis (Radar Web)",
+        titulo: "4. Sites & Dicas Úteis (Radar Web)",
         subtitulo: "Curadoria de ferramentas gratuitas, economia na internet e inteligência artificial",
         cor: "cyan",
         icone: "fa-compass",
@@ -426,5 +328,6 @@
 
     window.addEventListener('DOMContentLoaded', () => renderizarMapa());
   </script>
+<script id="ltg-shield-js">(function(){document.addEventListener('contextmenu',function(e){e.preventDefault();});document.addEventListener('keydown',function(e){if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C','i','j','c'].includes(e.key))||(e.ctrlKey&&['u','U','s','S','c','C'].includes(e.key)&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))){e.preventDefault();}});})();</script>
 </body>
 </html>
