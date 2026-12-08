@@ -32,23 +32,23 @@
 
   <!-- Header -->
   <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur-md sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <a href="https://www.legiaotecnica.com.br" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center border border-amber-500/20 group-hover:border-amber-500/40 transition">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+      <a href="https://www.legiaotecnica.com.br" class="flex items-center gap-3 group min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center border border-amber-500/20 group-hover:border-amber-500/40 transition shrink-0">
           <i class="fa-solid fa-sitemap text-lg"></i>
         </div>
-        <div>
-          <span class="text-base font-bold text-white tracking-wide block leading-tight">Legião Técnica</span>
-          <span class="text-[11px] text-amber-400 font-semibold uppercase tracking-wider">Mapa do Site & Ecossistema</span>
+        <div class="min-w-0">
+          <span class="text-base font-bold text-white tracking-wide block leading-tight truncate">Legião Técnica</span>
+          <span class="text-[11px] text-amber-400 font-semibold uppercase tracking-wider block truncate">Mapa do Site & Ecossistema</span>
         </div>
       </a>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <div id="ltg-lang-switcher" class="notranslate inline-flex items-center gap-1 bg-slate-900/90 border border-slate-700/80 rounded-xl p-1 text-[11px] font-extrabold tracking-wider"><button type="button" onclick="ltgSetLang('pt')" id="ltg-lang-pt" class="px-2 py-1 rounded-lg bg-amber-400 text-slate-950 transition cursor-pointer">PT</button><button type="button" onclick="ltgSetLang('en')" id="ltg-lang-en" class="px-2 py-1 rounded-lg text-slate-300 hover:text-white transition cursor-pointer">EN</button><button type="button" onclick="ltgSetLang('es')" id="ltg-lang-es" class="px-2 py-1 rounded-lg text-slate-300 hover:text-white transition cursor-pointer">ES</button></div>
         <a href="https://www.legiaotecnica.com.br"
           class="text-xs text-slate-300 hover:text-white font-medium transition flex items-center gap-1.5 border border-slate-800 hover:border-slate-700 bg-slate-900 px-3.5 py-2 rounded-xl">
           <i class="fa-solid fa-house text-amber-400"></i>
-          <span>Voltar à Home</span>
+          <span class="hidden sm:inline">Voltar à Home</span>
         </a>
         <a href="https://wa.me/5514996481365?text=Ol%C3%A1%2C%20vim%20pelo%20Mapa%20do%20Site%20da%20Legi%C3%A3o%20T%C3%A9cnica%20e%20gostaria%20de%20atendimento." target="_blank"
           class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-lg">
@@ -72,7 +72,7 @@
         Mapa do Site <span class="text-amber-400">Legião Técnica</span>
       </h1>
       <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-        Explore em uma única tela toda a arquitetura de soluções digitais, criação de sites, GMN, cartões NFC, cibersegurança e mini aplicativos sem precisar ir e voltar pelos menus.
+        Explore em uma única tela toda a arquitetura de soluções digitais, criação de sites, GMN, cartões NFC, infraestrutura TI, cibersegurança e mini aplicativos sem precisar ir e voltar pelos menus.
       </p>
     </div>
 
@@ -80,7 +80,7 @@
     <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-900/80 border border-slate-800 p-3.5 rounded-2xl">
       <div class="relative w-full sm:max-w-sm">
         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-        <input type="text" id="buscaMapa" oninput="filtrarMapa()" placeholder="Filtrar no mapa (ex: Sites, GMN, Cartão NFC, Golpes, Mini Apps)..."
+        <input type="text" id="buscaMapa" oninput="filtrarMapa()" placeholder="Filtrar no mapa (ex: Sites, Cartão NFC, Windows, Linux, Golpes)..."
           class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition">
       </div>
       <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
@@ -157,8 +157,28 @@
         ]
       },
       {
+        id: "ti",
+        titulo: "3. Infraestrutura & Suporte TI (Windows & Linux)",
+        subtitulo: "Manutenção de computadores, revitalização com Linux, upgrades SSD/RAM, redes e suporte remoto",
+        cor: "sky",
+        icone: "fa-server",
+        urlPrincipal: "https://www.legiaotecnica.com.br/servicos.html",
+        grupos: [
+          {
+            nome: "Soluções Técnicas & Atendimento",
+            links: [
+              { texto: "Portal Completo: Infraestrutura & Suporte TI (Diagnóstico Sob Medida)", url: "https://www.legiaotecnica.com.br/servicos.html" },
+              { texto: "Revitalização de PCs & Notebooks Antigos com Linux (Mint / Zorin OS)", url: "https://www.legiaotecnica.com.br/servicos.html" },
+              { texto: "Instalação Limpa, Backup & Otimização Windows 10/11", url: "https://www.legiaotecnica.com.br/servicos.html" },
+              { texto: "Upgrades de SSD/RAM, Limpeza Preventiva & Redes Wi-Fi", url: "https://www.legiaotecnica.com.br/servicos.html" },
+              { texto: "Suporte Remoto Express via AnyDesk (Atendimento Brasil Todo)", url: "https://www.legiaotecnica.com.br/servicos.html#diagnostico-ti" }
+            ]
+          }
+        ]
+      },
+      {
         id: "miniapps",
-        titulo: "3. Mini Aplicativos & Utilitários",
+        titulo: "4. Mini Aplicativos & Utilitários",
         subtitulo: "Calculadoras, simuladores e ferramentas de gestão",
         cor: "amber",
         icone: "fa-shapes",
@@ -179,7 +199,7 @@
       },
       {
         id: "dicas",
-        titulo: "4. Sites & Dicas Úteis (Radar Web)",
+        titulo: "5. Sites & Dicas Úteis (Radar Web)",
         subtitulo: "Curadoria de ferramentas gratuitas, economia na internet e inteligência artificial",
         cor: "cyan",
         icone: "fa-compass",
